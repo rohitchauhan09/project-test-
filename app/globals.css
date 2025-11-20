@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forest-green: 28 89 52;
+  --snow-white: 255 255 255;
+  --mountain-grey: 71 85 105;
+  --sunrise-orange: 251 146 60;
+  --deep-forest: 6 40 25;
+  --mist-grey: 148 163 184;
+}
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 0 0% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 0 0% 98%;
+    --popover: 222 47% 15%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 142 76% 36%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 142 76% 36%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-slate-900 text-snow-white font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-montserrat);
+  }
+
+  .font-subheading {
+    font-family: var(--font-cormorant);
+  }
+
+  .font-body {
+    font-family: var(--font-poppins);
+  }
+
+  .text-forest-green {
+    color: rgb(var(--forest-green));
+  }
+
+  .bg-forest-green {
+    background-color: rgb(var(--forest-green));
+  }
+
+  .text-snow-white {
+    color: rgb(var(--snow-white));
+  }
+
+  .bg-snow-white {
+    background-color: rgb(var(--snow-white));
+  }
+
+  .text-mountain-grey {
+    color: rgb(var(--mountain-grey));
+  }
+
+  .bg-mountain-grey {
+    background-color: rgb(var(--mountain-grey));
+  }
+
+  .text-sunrise-orange {
+    color: rgb(var(--sunrise-orange));
+  }
+
+  .bg-sunrise-orange {
+    background-color: rgb(var(--sunrise-orange));
+  }
+
+  .glass-morphism {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, rgb(var(--forest-green)), rgb(var(--sunrise-orange)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.hover-glow {
+  transition: all 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.4);
+  transform: translateY(-2px);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
